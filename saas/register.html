@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscription - AffiliationPro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; min-height: 100vh; background: linear-gradient(135deg, #0B1F3A 0%, #2B0F3A 50%, #0B1F3A 100%); color: white; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .container { max-width: 500px; width: 100%; }
+    .card { background: rgba(255,255,255,0.05); border-radius: 24px; padding: 40px; border: 1px solid rgba(16, 185, 129, 0.2); }
+    .logo { text-align: center; margin-bottom: 30px; }
+    .logo-icon { width: 60px; height: 60px; background: linear-gradient(135deg, #10b981, #059669); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-size: 1.8rem; }
+    .logo h1 { font-size: 1.6rem; background: linear-gradient(135deg, #10b981, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .logo p { color: #a5b4fc; font-size: 14px; margin-top: 5px; }
+    
+    .pricing-toggle { display: flex; justify-content: center; gap: 10px; margin-bottom: 25px; }
+    .plan-btn { padding: 10px 20px; border-radius: 10px; border: 2px solid rgba(139, 92, 246, 0.3); background: transparent; color: #a5b4fc; cursor: pointer; font-size: 14px; font-weight: 600; transition: all 0.3s; }
+    .plan-btn:hover { border-color: #10b981; }
+    .plan-btn.active { background: linear-gradient(135deg, #10b981, #059669); border-color: #10b981; color: white; }
+    
+    .plan-info { background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 12px; padding: 20px; margin-bottom: 25px; text-align: center; }
+    .plan-price { font-size: 2.5rem; font-weight: 700; color: #10b981; }
+    .plan-name { font-size: 1.1rem; color: #6ee7b7; margin-bottom: 10px; }
+    .plan-features { text-align: left; font-size: 13px; color: #c4b5fd; }
+    .plan-features li { margin: 8px 0; padding-left: 5px; }
+    
+    .form-group { margin-bottom: 20px; }
+    label { display: block; margin-bottom: 8px; color: #c4b5fd; font-weight: 500; font-size: 14px; }
+    input { width: 100%; padding: 14px 16px; border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 12px; background: rgba(0,0,0,0.3); color: white; font-size: 15px; transition: all 0.2s; }
+    input:focus { outline: none; border-color: #10b981; box-shadow: 0 0 20px rgba(16, 185, 129, 0.2); }
+    input::placeholder { color: #6b7280; }
+    
+    .btn { width: 100%; padding: 16px; border: none; border-radius: 12px; cursor: pointer; font-size: 16px; font-weight: 600; transition: all 0.3s; }
+    .btn-primary { background: linear-gradient(135deg, #10b981, #059669); color: white; box-shadow: 0 10px 40px rgba(16, 185, 129, 0.3); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 15px 50px rgba(16, 185, 129, 0.4); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    
+    .error { background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; padding: 12px 16px; border-radius: 10px; font-size: 14px; margin-bottom: 20px; display: none; }
+    
+    .footer-text { text-align: center; margin-top: 25px; color: #6b7280; font-size: 13px; }
+    .footer-text a { color: #10b981; text-decoration: none; }
+    
+    .slug-preview { font-size: 12px; color: #6b7280; margin-top: 5px; }
+    .slug-preview span { color: #10b981; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="logo">
+        <div class="logo-icon">💎</div>
+        <h1>AffiliationPro</h1>
+        <p>Crée ton programme d'affiliation</p>
+      </div>
+      
+      <div class="pricing-toggle">
+        <button class="plan-btn" data-plan="starter" onclick="selectPlan('starter')">🥉 Starter</button>
+        <button class="plan-btn active" data-plan="pro" onclick="selectPlan('pro')">🥈 Pro</button>
+        <button class="plan-btn" data-plan="business" onclick="selectPlan('business')">🥇 Business</button>
+      </div>
+      
+      <div class="plan-info" id="planInfo">
+        <div class="plan-name">🥈 Pro - Le plus populaire</div>
+        <div class="plan-price">47$/mois</div>
+        <ul class="plan-features">
+          <li>✅ 3 niveaux de commissions</li>
+          <li>✅ 1 000 affiliés maximum</li>
+          <li>✅ Page d'inscription personnalisée</li>
+          <li>✅ Dashboard complet</li>
+          <li>✅ Webhook Systeme.io</li>
+          <li>✅ Emails automatiques</li>
+        </ul>
+      </div>
+      
+      <div id="error" class="error"></div>
+      
+      <form id="form" onsubmit="return handleSubmit(event)">
+        <div class="form-group">
+          <label>👤 Ton nom</label>
+          <input type="text" id="name" placeholder="Jean Tremblay" required>
+        </div>
+        <div class="form-group">
+          <label>📧 Ton email</label>
+          <input type="email" id="email" placeholder="jean@exemple.com" required>
+        </div>
+        <div class="form-group">
+          <label>🔐 Mot de passe</label>
+          <input type="password" id="password" placeholder="Minimum 8 caractères" required minlength="8">
+        </div>
+        <div class="form-group">
+          <label>🏢 Nom de ton entreprise</label>
+          <input type="text" id="businessName" placeholder="Diane Formations" required>
+        </div>
+        <div class="form-group">
+          <label>🌐 Ton slug (identifiant unique)</label>
+          <input type="text" id="slug" placeholder="diane-formations" required pattern="[a-z0-9-]{3,30}">
+          <div class="slug-preview">Tes liens : <span>publicationcashflow.com/a/<span id="slugPreview">diane-formations</span></span></div>
+        </div>
+        <button type="submit" class="btn btn-primary" id="submitBtn">💳 Payer et créer mon programme</button>
+      </form>
+      
+      <p class="footer-text">
+        Déjà un compte ? <a href="/saas/login">Se connecter</a><br>
+        <a href="/saas">← Retour à l'accueil</a>
+      </p>
+    </div>
+  </div>
+  
+  <script>
+    let selectedPlan = 'pro';
+    
+    const plans = {
+      starter: {
+        name: '🥉 Starter - Pour démarrer',
+        price: '27$/mois',
+        features: [
+          '✅ 1 niveau de commission',
+          '✅ 100 affiliés maximum',
+          '✅ Page d\'inscription',
+          '✅ Dashboard basique',
+          '✅ Webhook Systeme.io',
+          '✅ Emails automatiques'
+        ]
+      },
+      pro: {
+        name: '🥈 Pro - Le plus populaire',
+        price: '47$/mois',
+        features: [
+          '✅ 3 niveaux de commissions',
+          '✅ 1 000 affiliés maximum',
+          '✅ Page d\'inscription personnalisée',
+          '✅ Dashboard complet',
+          '✅ Webhook Systeme.io',
+          '✅ Emails automatiques'
+        ]
+      },
+      business: {
+        name: '🥇 Business - Pour les entreprises',
+        price: '97$/mois',
+        features: [
+          '✅ 3 niveaux de commissions',
+          '✅ Affiliés illimités',
+          '✅ Marque blanche',
+          '✅ Dashboard ultra-complet',
+          '✅ API + Webhooks multiples',
+          '✅ Emails avancés'
+        ]
+      }
+    };
+    
+    function selectPlan(plan) {
+      selectedPlan = plan;
+      
+      // Update buttons
+      document.querySelectorAll('.plan-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.plan === plan) {
+          btn.classList.add('active');
+        }
+      });
+      
+      // Update info
+      const info = plans[plan];
+      document.querySelector('.plan-name').textContent = info.name;
+      document.querySelector('.plan-price').textContent = info.price;
+      
+      const featuresHtml = info.features.map(f => `<li>${f}</li>`).join('');
+      document.querySelector('.plan-features').innerHTML = featuresHtml;
+    }
+    
+    // Slug preview
+    document.getElementById('slug').addEventListener('input', (e) => {
+      const slug = e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '');
+      e.target.value = slug;
+      document.getElementById('slugPreview').textContent = slug || 'ton-slug';
+    });
+    
+    // Liens de paiement Systeme.io
+    const paymentLinks = {
+      starter: 'https://www.publication-web.com/affiliationpro27',
+      pro: 'https://www.publication-web.com/affiliationpro47',
+      business: 'https://www.publication-web.com/affiliationpro97'
+    };
+    
+    async function handleSubmit(e) {
+      e.preventDefault();
+      
+      const btn = document.getElementById('submitBtn');
+      const error = document.getElementById('error');
+      error.style.display = 'none';
+      
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value.toLowerCase();
+      const password = document.getElementById('password').value;
+      const businessName = document.getElementById('businessName').value;
+      const slug = document.getElementById('slug').value.toLowerCase();
+      
+      if (password.length < 8) {
+        error.textContent = 'Le mot de passe doit contenir au moins 8 caractères';
+        error.style.display = 'block';
+        return false;
+      }
+      
+      btn.disabled = true;
+      btn.textContent = '⏳ Redirection vers le paiement...';
+      
+      // Stocker les infos temporairement pour après le paiement
+      sessionStorage.setItem('registration_data', JSON.stringify({
+        name, email, password, businessName, slug, plan: selectedPlan
+      }));
+      
+      // Rediriger vers Systeme.io
+      window.location.href = paymentLinks[selectedPlan];
+      
+      return false;
+    }
+  </script>
+</body>
+</html>

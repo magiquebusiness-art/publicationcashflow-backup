@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devenir Affilié - AffiliationPro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; min-height: 100vh; background: linear-gradient(135deg, #0B1F3A 0%, #2B0F3A 50%, #0B1F3A 100%); color: white; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .container { max-width: 500px; width: 100%; }
+    .card { background: rgba(255,255,255,0.05); border-radius: 24px; padding: 40px; border: 1px solid rgba(16, 185, 129, 0.2); }
+    .logo { text-align: center; margin-bottom: 30px; }
+    .logo-icon { width: 80px; height: 80px; background: linear-gradient(135deg, #10b981, #059669); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-size: 2rem; }
+    .logo h1 { font-size: 1.6rem; margin-bottom: 5px; }
+    .logo p { color: #a5b4fc; font-size: 14px; }
+    .commissions { background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 12px; padding: 20px; margin-bottom: 25px; text-align: center; }
+    .commissions h3 { color: #6ee7b7; font-size: 14px; margin-bottom: 15px; }
+    .commissions-grid { display: flex; justify-content: center; gap: 30px; }
+    .commission-value { font-size: 1.8rem; font-weight: 700; color: #10b981; }
+    .commission-label { font-size: 12px; color: #a5b4fc; }
+    .form-group { margin-bottom: 20px; }
+    label { display: block; margin-bottom: 8px; color: #c4b5fd; font-weight: 500; font-size: 14px; }
+    input { width: 100%; padding: 14px 16px; border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 12px; background: rgba(0,0,0,0.3); color: white; font-size: 15px; }
+    input:focus { outline: none; border-color: #10b981; }
+    input::placeholder { color: #6b7280; }
+    .btn { width: 100%; padding: 16px; border: none; border-radius: 12px; cursor: pointer; font-size: 16px; font-weight: 600; background: linear-gradient(135deg, #10b981, #059669); color: white; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .error { background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; padding: 12px; border-radius: 10px; margin-bottom: 20px; display: none; }
+    .success { background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.4); color: #6ee7b7; padding: 15px; border-radius: 10px; margin-bottom: 20px; display: none; }
+    .footer { text-align: center; margin-top: 20px; color: #6b7280; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="logo">
+        <div class="logo-icon">💎</div>
+        <h1 id="businessName">Chargement...</h1>
+        <p>Programme d'affiliation</p>
+      </div>
+      <div class="commissions">
+        <h3>💰 Tes commissions</h3>
+        <div class="commissions-grid">
+          <div><div class="commission-value" id="c1">25%</div><div class="commission-label">Niveau 1</div></div>
+          <div><div class="commission-value" id="c2">10%</div><div class="commission-label">Niveau 2</div></div>
+          <div><div class="commission-value" id="c3">5%</div><div class="commission-label">Niveau 3</div></div>
+        </div>
+      </div>
+      <div id="error" class="error"></div>
+      <div id="success" class="success"></div>
+      <form id="form" onsubmit="return submitForm(event)">
+        <div class="form-group"><label>👤 Ton nom</label><input type="text" id="name" placeholder="Jean Tremblay" required></div>
+        <div class="form-group"><label>📧 Ton email</label><input type="email" id="email" placeholder="jean@exemple.com" required></div>
+        <div class="form-group"><label>🔐 Mot de passe</label><input type="password" id="password" placeholder="Minimum 8 caractères" required minlength="8"></div>
+        <div class="form-group"><label>💳 Lien de paiement (optionnel)</label><input type="text" id="payment" placeholder="paypal.me/jeantremblay"></div>
+        <button type="submit" class="btn" id="btn">🚀 Devenir affilié</button>
+      </form>
+      <p class="footer">Powered by AffiliationPro 💎</p>
+    </div>
+  </div>
+  <script>
+    let slug = null;
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      slug = params.get('slug');
+      if (slug) loadMerchant();
+    });
+    async function loadMerchant() {
+      try {
+        const res = await fetch('/api/saas/merchant/' + slug);
+        const d = await res.json();
+        if (d.success) {
+          document.getElementById('businessName').textContent = d.merchant.businessName;
+          if (d.merchant.commissions) {
+            document.getElementById('c1').textContent = d.merchant.commissions.level1 + '%';
+            document.getElementById('c2').textContent = d.merchant.commissions.level2 + '%';
+            document.getElementById('c3').textContent = d.merchant.commissions.level3 + '%';
+          }
+        }
+      } catch (e) {}
+    }
+    async function submitForm(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn');
+      const err = document.getElementById('error');
+      const suc = document.getElementById('success');
+      err.style.display = 'none';
+      suc.style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = '⏳ Inscription...';
+      try {
+        const res = await fetch('/api/saas/join', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            slug: slug,
+            name: document.getElementById('name').value,
+            email: document.getElementById('email').value.toLowerCase(),
+            password: document.getElementById('password').value,
+            paymentLink: document.getElementById('payment').value
+          })
+        });
+        const d = await res.json();
+        if (d.success) {
+          suc.innerHTML = '🎉 Bienvenue !<br><br>Ton code : <strong>' + d.code + '</strong><br><br><a href="/saas/affiliate?slug=' + slug + '&code=' + d.code + '" style="color:#6ee7b7">Accéder à ton espace</a>';
+          suc.style.display = 'block';
+          document.getElementById('form').style.display = 'none';
+        } else {
+          err.textContent = d.error || 'Erreur';
+          err.style.display = 'block';
+          btn.disabled = false;
+          btn.textContent = '🚀 Devenir affilié';
+        }
+      } catch (e) {
+        err.textContent = 'Erreur de connexion';
+        err.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = '🚀 Devenir affilié';
+      }
+      return false;
+    }
+  </script>
+</body>
+</html>
+
+<!-- Build: 1774562499 -->

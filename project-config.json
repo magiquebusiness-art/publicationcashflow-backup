@@ -1,0 +1,318 @@
+{
+  "result": {
+    "id": "9a1892c5-ca40-4ecb-9017-1abf09215435",
+    "name": "affiliate-builder",
+    "subdomain": "affiliate-builder.pages.dev",
+    "domains": [
+      "affiliate-builder.pages.dev",
+      "24-7ia.publicationcashflow.com",
+      "www.publicationcashflow.com"
+    ],
+    "build_config": {
+      "destination_dir": "",
+      "web_analytics_tag": null,
+      "web_analytics_token": null
+    },
+    "deployment_configs": {
+      "preview": {
+        "env_vars": {},
+        "kv_namespaces": {
+          "AFFILIATE_SITES": {
+            "namespace_id": "226c34fbc23f49de8b8f3abbc269e1f4"
+          }
+        },
+        "fail_open": true,
+        "always_use_latest_compatibility_date": false,
+        "compatibility_date": "2024-01-01",
+        "compatibility_flags": [],
+        "build_image_major_version": 3,
+        "usage_model": "standard",
+        "wrangler_config_hash": "2ed8b7878b7c29eba33bacecf11c9b0723d8e43d2a4fe15722dbfda34eb25682"
+      },
+      "production": {
+        "env_vars": {
+          "FB_ACCESS_TOKEN": {
+            "type": "secret_text",
+            "value": ""
+          },
+          "FB_APP_ID": {
+            "type": "secret_text",
+            "value": ""
+          },
+          "FB_APP_SECRET": {
+            "type": "secret_text",
+            "value": ""
+          },
+          "GROQ_API_KEY": {
+            "type": "secret_text",
+            "value": ""
+          },
+          "RESEND_API_KEY": {
+            "type": "secret_text",
+            "value": ""
+          },
+          "STRIPE_SECRET_KEY": {
+            "type": "secret_text",
+            "value": ""
+          },
+          "WEBHOOK_SECRET": {
+            "type": "secret_text",
+            "value": ""
+          }
+        },
+        "kv_namespaces": {
+          "AFFILIATE_KV": {
+            "namespace_id": "226c34fbc23f49de8b8f3abbc269e1f4"
+          },
+          "AFFILIATE_SITES": {
+            "namespace_id": "226c34fbc23f49de8b8f3abbc269e1f4"
+          },
+          "KV": {
+            "namespace_id": "226c34fbc23f49de8b8f3abbc269e1f4"
+          }
+        },
+        "fail_open": true,
+        "always_use_latest_compatibility_date": false,
+        "compatibility_date": "2024-01-01",
+        "compatibility_flags": [],
+        "build_image_major_version": 3,
+        "usage_model": "standard"
+      }
+    },
+    "latest_deployment": {
+      "id": "c2bed026-9a2c-4270-a49d-20b48fc785ba",
+      "short_id": "c2bed026",
+      "project_id": "9a1892c5-ca40-4ecb-9017-1abf09215435",
+      "project_name": "affiliate-builder",
+      "environment": "production",
+      "url": "https://c2bed026.affiliate-builder.pages.dev",
+      "created_on": "2026-03-27T16:50:19.656773Z",
+      "modified_on": "2026-03-27T16:50:22.316783Z",
+      "latest_stage": {
+        "name": "deploy",
+        "started_on": null,
+        "ended_on": "2026-03-27T16:50:22.316783Z",
+        "status": "success"
+      },
+      "deployment_trigger": {
+        "type": "ad_hoc",
+        "metadata": {
+          "branch": "main",
+          "commit_hash": "cb9e46cd9dd440c12a8f9a4d4c69d5b3207cdb04",
+          "commit_message": "Initial commit",
+          "commit_dirty": true
+        }
+      },
+      "stages": [
+        {
+          "name": "queued",
+          "started_on": "2026-03-27T16:50:19.656773Z",
+          "ended_on": null,
+          "status": "active"
+        },
+        {
+          "name": "initialize",
+          "started_on": null,
+          "ended_on": null,
+          "status": "idle"
+        },
+        {
+          "name": "clone_repo",
+          "started_on": null,
+          "ended_on": null,
+          "status": "idle"
+        },
+        {
+          "name": "build",
+          "started_on": null,
+          "ended_on": null,
+          "status": "idle"
+        },
+        {
+          "name": "deploy",
+          "started_on": null,
+          "ended_on": "2026-03-27T16:50:22.316783Z",
+          "status": "success"
+        }
+      ],
+      "build_config": {
+        "build_command": null,
+        "destination_dir": "",
+        "build_caching": null,
+        "root_dir": null,
+        "web_analytics_tag": null,
+        "web_analytics_token": null
+      },
+      "env_vars": {
+        "FB_ACCESS_TOKEN": {
+          "type": "secret_text",
+          "value": ""
+        },
+        "FB_APP_ID": {
+          "type": "secret_text",
+          "value": ""
+        },
+        "FB_APP_SECRET": {
+          "type": "secret_text",
+          "value": ""
+        },
+        "GROQ_API_KEY": {
+          "type": "secret_text",
+          "value": ""
+        },
+        "RESEND_API_KEY": {
+          "type": "secret_text",
+          "value": ""
+        },
+        "STRIPE_SECRET_KEY": {
+          "type": "secret_text",
+          "value": ""
+        },
+        "WEBHOOK_SECRET": {
+          "type": "secret_text",
+          "value": ""
+        }
+      },
+      "kv_namespaces": {
+        "AFFILIATE_KV": {
+          "namespace_id": "226c34fbc23f49de8b8f3abbc269e1f4"
+        },
+        "AFFILIATE_SITES": {
+          "namespace_id": "226c34fbc23f49de8b8f3abbc269e1f4"
+        },
+        "KV": {
+          "namespace_id": "226c34fbc23f49de8b8f3abbc269e1f4"
+        }
+      },
+      "compatibility_date": "2024-01-01",
+      "compatibility_flags": [],
+      "build_image_major_version": 3,
+      "usage_model": "bundled",
+      "aliases": null,
+      "is_skipped": false,
+      "production_branch": "main",
+      "uses_functions": true
+    },
+    "canonical_deployment": {
+      "id": "fbd6bf50-dfa7-4015-aeac-6bad92fa03df",
+      "short_id": "fbd6bf50",
+      "project_id": "9a1892c5-ca40-4ecb-9017-1abf09215435",
+      "project_name": "affiliate-builder",
+      "environment": "production",
+      "url": "https://fbd6bf50.affiliate-builder.pages.dev",
+      "created_on": "2026-03-27T01:24:18.744445Z",
+      "modified_on": "2026-03-27T16:53:56.957904Z",
+      "latest_stage": {
+        "name": "deploy",
+        "started_on": null,
+        "ended_on": "2026-03-27T01:24:22.920854Z",
+        "status": "success"
+      },
+      "deployment_trigger": {
+        "type": "ad_hoc",
+        "metadata": {
+          "branch": "main",
+          "commit_hash": "b7b4714f6570b5d02d22a61dc0be8ac4ee49b9dc",
+          "commit_message": "Add login system with protected pages, debugging, and home dashboard",
+          "commit_dirty": true
+        }
+      },
+      "stages": [
+        {
+          "name": "queued",
+          "started_on": "2026-03-27T01:24:18.744445Z",
+          "ended_on": null,
+          "status": "active"
+        },
+        {
+          "name": "initialize",
+          "started_on": null,
+          "ended_on": null,
+          "status": "idle"
+        },
+        {
+          "name": "clone_repo",
+          "started_on": null,
+          "ended_on": null,
+          "status": "idle"
+        },
+        {
+          "name": "build",
+          "started_on": null,
+          "ended_on": null,
+          "status": "idle"
+        },
+        {
+          "name": "deploy",
+          "started_on": null,
+          "ended_on": "2026-03-27T01:24:22.920854Z",
+          "status": "success"
+        }
+      ],
+      "build_config": {
+        "build_command": null,
+        "destination_dir": "",
+        "build_caching": null,
+        "root_dir": null,
+        "web_analytics_tag": null,
+        "web_analytics_token": null
+      },
+      "env_vars": {
+        "FB_ACCESS_TOKEN": {
+          "type": "secret_text",
+          "value": ""
+        },
+        "FB_APP_ID": {
+          "type": "secret_text",
+          "value": ""
+        },
+        "FB_APP_SECRET": {
+          "type": "secret_text",
+          "value": ""
+        },
+        "GROQ_API_KEY": {
+          "type": "secret_text",
+          "value": ""
+        },
+        "RESEND_API_KEY": {
+          "type": "secret_text",
+          "value": ""
+        },
+        "STRIPE_SECRET_KEY": {
+          "type": "secret_text",
+          "value": ""
+        },
+        "WEBHOOK_SECRET": {
+          "type": "secret_text",
+          "value": ""
+        }
+      },
+      "kv_namespaces": {
+        "AFFILIATE_SITES": {
+          "namespace_id": "226c34fbc23f49de8b8f3abbc269e1f4"
+        }
+      },
+      "compatibility_date": "2024-01-01",
+      "compatibility_flags": [],
+      "build_image_major_version": 3,
+      "usage_model": "bundled",
+      "aliases": [
+        "https://24-7ia.publicationcashflow.com",
+        "https://www.publicationcashflow.com"
+      ],
+      "is_skipped": false,
+      "production_branch": "main",
+      "uses_functions": true
+    },
+    "created_on": "2026-03-23T21:33:24.515624Z",
+    "production_branch": "main",
+    "production_script_name": "pages-worker--11981197-production",
+    "preview_script_name": "pages-worker--11981197-preview",
+    "uses_functions": true,
+    "framework": "",
+    "framework_version": ""
+  },
+  "success": true,
+  "errors": [],
+  "messages": []
+}

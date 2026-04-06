@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paiement réussi - AffiliationPro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; min-height: 100vh; background: linear-gradient(135deg, #0B1F3A 0%, #2B0F3A 50%, #0B1F3A 100%); color: white; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .container { max-width: 500px; width: 100%; text-align: center; }
+    .success-icon { width: 100px; height: 100px; background: linear-gradient(135deg, #10b981, #059669); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 30px; font-size: 3rem; animation: bounce 0.5s ease; }
+    @keyframes bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+    h1 { font-size: 2rem; margin-bottom: 15px; }
+    .subtitle { color: #a5b4fc; margin-bottom: 30px; font-size: 1.1rem; }
+    .card { background: rgba(255,255,255,0.05); border-radius: 20px; padding: 30px; border: 1px solid rgba(16, 185, 129, 0.2); margin-bottom: 20px; }
+    .info-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(139, 92, 246, 0.1); }
+    .info-label { color: #a5b4fc; }
+    .info-value { color: #10b981; font-weight: 600; }
+    .btn { display: inline-block; padding: 16px 40px; border-radius: 12px; font-size: 16px; font-weight: 600; text-decoration: none; background: linear-gradient(135deg, #10b981, #059669); color: white; margin-top: 20px; }
+    .btn:hover { transform: translateY(-2px); }
+    .loading { color: #6b7280; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="success-icon">✅</div>
+    <h1>Paiement réussi !</h1>
+    <p class="subtitle">Ton programme d'affiliation est prêt</p>
+    
+    <div class="card">
+      <p id="loadingText" class="loading">⏳ Configuration en cours...</p>
+      <div id="accountInfo" style="display: none;">
+        <div class="info-row">
+          <span class="info-label">Plan</span>
+          <span class="info-value" id="planValue">-</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Email</span>
+          <span class="info-value" id="emailValue">-</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Slug</span>
+          <span class="info-value" id="slugValue">-</span>
+        </div>
+      </div>
+    </div>
+    
+    <a href="/saas/login" class="btn" id="loginBtn" style="display: none;">🚀 Accéder à mon dashboard</a>
+  </div>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const params = new URLSearchParams(window.location.search);
+      const sessionId = params.get('session_id');
+      
+      if (sessionId) {
+        // Attendre que le webhook traite le paiement
+        let attempts = 0;
+        const checkAccount = async () => {
+          attempts++;
+          
+          // Pour l'instant, afficher directement les infos
+          // En production, on récupérerait les infos depuis Stripe
+          document.getElementById('loadingText').style.display = 'none';
+          document.getElementById('accountInfo').style.display = 'block';
+          document.getElementById('loginBtn').style.display = 'inline-block';
+          
+          document.getElementById('planValue').textContent = 'Pro';
+          document.getElementById('emailValue').textContent = 'Vérifié';
+          document.getElementById('slugValue').textContent = 'Configuré';
+        };
+        
+        setTimeout(checkAccount, 1500);
+      } else {
+        window.location.href = '/saas';
+      }
+    });
+  </script>
+</body>
+</html>

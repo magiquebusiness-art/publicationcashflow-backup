@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscription - AffiliationPro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0B1F3A 0%, #2B0F3A 50%, #0B1F3A 100%);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    
+    .register-container {
+      max-width: 500px;
+      width: 100%;
+    }
+    
+    .register-card {
+      background: rgba(255,255,255,0.05);
+      border-radius: 24px;
+      padding: 40px;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      box-shadow: 0 25px 80px rgba(16, 185, 129, 0.1);
+    }
+    
+    .logo {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .logo-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      font-size: 1.8rem;
+    }
+    
+    .logo h1 {
+      font-size: 1.6rem;
+      background: linear-gradient(135deg, #10b981, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .logo p {
+      color: #a5b4fc;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+    
+    .plan-badge {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+    
+    .plan-badge span {
+      background: linear-gradient(135deg, rgba(16,185,129,0.3), rgba(52,211,153,0.3));
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-size: 13px;
+      color: #6ee7b7;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #c4b5fd;
+      font-weight: 500;
+      font-size: 14px;
+    }
+    
+    input, select {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 12px;
+      background: rgba(0,0,0,0.3);
+      color: white;
+      font-size: 15px;
+      transition: all 0.2s;
+    }
+    
+    input:focus, select:focus {
+      outline: none;
+      border-color: #10b981;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+    }
+    
+    input::placeholder {
+      color: #6b7280;
+    }
+    
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+    
+    .btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      box-shadow: 0 10px 40px rgba(16, 185, 129, 0.3);
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 50px rgba(16, 185, 129, 0.4);
+    }
+    
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .error {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      margin-bottom: 20px;
+      display: none;
+    }
+    
+    .error.show {
+      display: block;
+    }
+    
+    .success {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      margin-bottom: 20px;
+      display: none;
+    }
+    
+    .success.show {
+      display: block;
+    }
+    
+    .footer-text {
+      text-align: center;
+      margin-top: 25px;
+      color: #6b7280;
+      font-size: 13px;
+    }
+    
+    .footer-text a {
+      color: #10b981;
+      text-decoration: none;
+    }
+    
+    .footer-text a:hover {
+      text-decoration: underline;
+    }
+    
+    .trial-info {
+      text-align: center;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: #6ee7b7;
+    }
+    
+    @media (max-width: 500px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      
+      .register-card {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="register-container">
+    <div class="register-card">
+      <div class="logo">
+        <div class="logo-icon">💎</div>
+        <h1>AffiliationPro</h1>
+        <p>Crée ton programme d'affiliation</p>
+      </div>
+      
+      <div class="plan-badge">
+        <span id="selectedPlan">🥈 Forfait Pro - 47$/mois</span>
+      </div>
+      
+      <div class="trial-info">
+        🎁 14 jours gratuits • Sans carte de crédit
+      </div>
+      
+      <div id="errorMsg" class="error"></div>
+      <div id="successMsg" class="success"></div>
+      
+      <form id="registerForm" onsubmit="return handleRegister(event)">
+        <div class="form-group">
+          <label>👤 Ton nom</label>
+          <input type="text" id="ownerName" placeholder="Diane Boyer" required>
+        </div>
+        
+        <div class="form-group">
+          <label>📧 Ton email</label>
+          <input type="email" id="ownerEmail" placeholder="diane@exemple.com" required>
+        </div>
+        
+        <div class="form-group">
+          <label>🔐 Mot de passe</label>
+          <input type="password" id="ownerPassword" placeholder="Minimum 8 caractères" required minlength="8">
+        </div>
+        
+        <div class="form-group">
+          <label>🏢 Nom de ton entreprise / marque</label>
+          <input type="text" id="businessName" placeholder="PublicationCashflow" required>
+        </div>
+        
+        <div class="form-group">
+          <label>🌐 Slug (pour tes liens)</label>
+          <input type="text" id="businessSlug" placeholder="publicationcashflow" required>
+          <small style="color: #6b7280; font-size: 12px;">Lettres minuscules, sans espaces ni accents</small>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label>💰 Commission N1</label>
+            <select id="commission1">
+              <option value="15">15%</option>
+              <option value="20">20%</option>
+              <option value="25" selected>25%</option>
+              <option value="30">30%</option>
+              <option value="35">35%</option>
+              <option value="40">40%</option>
+              <option value="50">50%</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>💰 Commission N2</label>
+            <select id="commission2">
+              <option value="0">0%</option>
+              <option value="5">5%</option>
+              <option value="10" selected>10%</option>
+              <option value="15">15%</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label>💰 Commission N3</label>
+          <select id="commission3">
+            <option value="0">0%</option>
+            <option value="5" selected>5%</option>
+            <option value="10">10%</option>
+          </select>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" id="submitBtn">
+          🚀 Créer mon compte
+        </button>
+      </form>
+      
+      <p class="footer-text">
+        Déjà un compte ? <a href="/saas/login.html">Se connecter</a>
+      </p>
+    </div>
+  </div>
+  
+  <script>
+    // Récupérer le plan depuis l'URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const plan = urlParams.get('plan') || 'pro';
+    
+    const planNames = {
+      'starter': '🥉 Forfait Starter - 27$/mois',
+      'pro': '🥈 Forfait Pro - 47$/mois',
+      'business': '🥇 Forfait Business - 97$/mois'
+    };
+    
+    document.getElementById('selectedPlan').textContent = planNames[plan] || planNames['pro'];
+    
+    // Auto-format du slug
+    document.getElementById('businessSlug').addEventListener('input', function(e) {
+      e.target.value = e.target.value
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, '')
+        .substring(0, 30);
+    });
+    
+    async function handleRegister(e) {
+      e.preventDefault();
+      
+      const btn = document.getElementById('submitBtn');
+      const errorMsg = document.getElementById('errorMsg');
+      const successMsg = document.getElementById('successMsg');
+      
+      // Reset messages
+      errorMsg.classList.remove('show');
+      successMsg.classList.remove('show');
+      
+      const data = {
+        name: document.getElementById('ownerName').value.trim(),
+        email: document.getElementById('ownerEmail').value.trim().toLowerCase(),
+        password: document.getElementById('ownerPassword').value,
+        businessName: document.getElementById('businessName').value.trim(),
+        businessSlug: document.getElementById('businessSlug').value.trim().toLowerCase(),
+        commissions: {
+          level1: parseInt(document.getElementById('commission1').value),
+          level2: parseInt(document.getElementById('commission2').value),
+          level3: parseInt(document.getElementById('commission3').value)
+        },
+        plan: plan
+      };
+      
+      if (!data.businessSlug || data.businessSlug.length < 3) {
+        errorMsg.textContent = 'Le slug doit contenir au moins 3 caractères';
+        errorMsg.classList.add('show');
+        return false;
+      }
+      
+      btn.disabled = true;
+      btn.textContent = '⏳ Création en cours...';
+      
+      try {
+        const res = await fetch('/api/saas/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        
+        const result = await res.json();
+        
+        if (result.success) {
+          successMsg.innerHTML = `
+            ✅ Compte créé avec succès !<br><br>
+            <strong>Tes liens :</strong><br>
+            📋 Page d'inscription : <code style="background: rgba(16,185,129,0.2); padding: 3px 8px; border-radius: 5px;">/saas/${data.businessSlug}/join</code><br>
+            📊 Ton dashboard : <code style="background: rgba(16,185,129,0.2); padding: 3px 8px; border-radius: 5px;">/saas/${data.businessSlug}/admin</code><br><br>
+            Redirection dans 3 secondes...
+          `;
+          successMsg.classList.add('show');
+          
+          // Stocker la session
+          sessionStorage.setItem('saas_session', JSON.stringify({
+            email: data.email,
+            name: data.name,
+            slug: data.businessSlug,
+            plan: plan
+          }));
+          
+          // Rediriger vers le dashboard
+          setTimeout(() => {
+            window.location.href = '/saas/' + data.businessSlug + '/admin';
+          }, 3000);
+          
+        } else {
+          errorMsg.textContent = result.error || 'Erreur lors de la création du compte';
+          errorMsg.classList.add('show');
+          btn.disabled = false;
+          btn.textContent = '🚀 Créer mon compte';
+        }
+        
+      } catch (err) {
+        errorMsg.textContent = 'Erreur de connexion. Réessayez.';
+        errorMsg.classList.add('show');
+        btn.disabled = false;
+        btn.textContent = '🚀 Créer mon compte';
+      }
+      
+      return false;
+    }
+  </script>
+</body>
+</html>
+<!-- Build: 1774562499 -->

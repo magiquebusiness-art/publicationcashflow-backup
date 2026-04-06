@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+.vercel/
+.next/
+.open-next/
+routes/
+www.publicationcashflow.com/
+wrangler-download/

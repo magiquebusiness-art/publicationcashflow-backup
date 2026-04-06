@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin - AffiliationPro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0B1F3A 0%, #2B0F3A 50%, #0B1F3A 100%);
+      color: white;
+    }
+    
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 250px;
+      background: rgba(0,0,0,0.3);
+      border-right: 1px solid rgba(139, 92, 246, 0.2);
+      padding: 25px;
+    }
+    
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+    
+    .sidebar-logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+    
+    .sidebar-logo-text {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #10b981;
+    }
+    
+    .sidebar-menu {
+      list-style: none;
+    }
+    
+    .sidebar-menu li {
+      margin-bottom: 5px;
+    }
+    
+    .sidebar-menu a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 15px;
+      color: #a5b4fc;
+      text-decoration: none;
+      border-radius: 10px;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+    
+    .sidebar-menu a:hover,
+    .sidebar-menu a.active {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+    }
+    
+    .main {
+      margin-left: 250px;
+      padding: 30px;
+      min-height: 100vh;
+    }
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+    
+    .header h1 {
+      font-size: 1.8rem;
+    }
+    
+    .btn {
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      border: none;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+    }
+    
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .stat-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(139, 92, 246, 0.2);
+      border-radius: 16px;
+      padding: 25px;
+    }
+    
+    .stat-icon { font-size: 2rem; margin-bottom: 10px; }
+    .stat-value { font-size: 2rem; font-weight: 700; color: #10b981; }
+    .stat-label { color: #a5b4fc; font-size: 14px; }
+    
+    .card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(139, 92, 246, 0.2);
+      border-radius: 16px;
+      padding: 25px;
+      margin-bottom: 20px;
+    }
+    
+    .card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+    
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    
+    .link-card {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    
+    .link-card h3 {
+      font-size: 14px;
+      color: #6ee7b7;
+      margin-bottom: 10px;
+    }
+    
+    .link-url {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0,0,0,0.3);
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #c4b5fd;
+      word-break: break-all;
+    }
+    
+    .copy-btn {
+      background: rgba(16, 185, 129, 0.3);
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      color: #6ee7b7;
+      cursor: pointer;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    
+    .webhook-section {
+      background: rgba(139, 92, 246, 0.1);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+    
+    .webhook-section h3 {
+      color: #c4b5fd;
+      margin-bottom: 15px;
+      font-size: 1rem;
+    }
+    
+    .webhook-url {
+      background: rgba(0,0,0,0.3);
+      padding: 15px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 13px;
+      word-break: break-all;
+      color: #a5b4fc;
+    }
+    
+    .empty {
+      text-align: center;
+      padding: 40px;
+      color: #6b7280;
+    }
+    
+    .empty-icon { font-size: 3rem; margin-bottom: 15px; }
+    
+    /* Login form overlay */
+    .login-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, #0B1F3A 0%, #2B0F3A 50%, #0B1F3A 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    
+    .login-card {
+      background: rgba(255,255,255,0.05);
+      border-radius: 24px;
+      padding: 40px;
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      box-shadow: 0 25px 80px rgba(139, 92, 246, 0.2);
+      max-width: 400px;
+      width: 90%;
+    }
+    
+    .login-logo {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .login-logo-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      font-size: 1.5rem;
+    }
+    
+    .login-logo h2 {
+      font-size: 1.3rem;
+      background: linear-gradient(135deg, #10b981, #059669);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #c7d2fe;
+      font-weight: 500;
+      font-size: 14px;
+    }
+    
+    .form-group input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid rgba(99,102,241,0.3);
+      border-radius: 12px;
+      background: rgba(0,0,0,0.3);
+      color: white;
+      font-size: 15px;
+    }
+    
+    .form-group input:focus {
+      outline: none;
+      border-color: #10b981;
+    }
+    
+    .login-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba(16, 185, 129, 0.3);
+    }
+    
+    .error-msg {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      margin-bottom: 20px;
+      display: none;
+    }
+    
+    .error-msg.show {
+      display: block;
+    }
+    
+    .back-link {
+      text-align: center;
+      margin-top: 20px;
+    }
+    
+    .back-link a {
+      color: #a5b4fc;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    
+    .back-link a:hover {
+      color: white;
+    }
+    
+    .hidden {
+      display: none !important;
+    }
+    
+    @media (max-width: 900px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- Login Overlay -->
+  <div id="loginOverlay" class="login-overlay">
+    <div class="login-card">
+      <div class="login-logo">
+        <div class="login-logo-icon">💎</div>
+        <h2>AffiliationPro Admin</h2>
+      </div>
+      
+      <div id="errorMsg" class="error-msg">
+        ❌ Identifiants incorrects
+      </div>
+      
+      <form onsubmit="return handleLogin(event)">
+        <div class="form-group">
+          <label>📧 Email</label>
+          <input type="email" id="loginEmail" placeholder="votre@email.com" required>
+        </div>
+        
+        <div class="form-group">
+          <label>🔐 Mot de passe</label>
+          <input type="password" id="loginPassword" placeholder="Votre mot de passe" required>
+        </div>
+        
+        <button type="submit" class="login-btn" id="loginBtn">
+          🚀 Accéder au Dashboard
+        </button>
+      </form>
+      
+      <div class="back-link">
+        <a href="/saas">← Retour à l'accueil</a>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Dashboard -->
+  <aside class="sidebar hidden" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">💎</div>
+      <span class="sidebar-logo-text">AffiliationPro</span>
+    </div>
+    
+    <ul class="sidebar-menu">
+      <li><a href="#" class="active">📊 Dashboard</a></li>
+      <li><a href="#">👥 Affiliés</a></li>
+      <li><a href="#">💰 Ventes</a></li>
+      <li><a href="#">⚙️ Paramètres</a></li>
+      <li><a href="/saas" onclick="logout()">🚪 Déconnexion</a></li>
+    </ul>
+  </aside>
+  
+  <main class="main hidden" id="mainContent">
+    <div class="header">
+      <h1>📊 Dashboard <span id="businessTitle"></span></h1>
+      <button class="btn btn-secondary" onclick="copyInviteLink()">📋 Copier le lien d'invitation</button>
+    </div>
+    
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">👥</div>
+        <div class="stat-value" id="totalAffiliates">0</div>
+        <div class="stat-label">Affiliés</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <div class="stat-value" id="totalSales">0$</div>
+        <div class="stat-label">Ventes totales</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">💸</div>
+        <div class="stat-value" id="totalCommissions">0$</div>
+        <div class="stat-label">Commissions à payer</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📅</div>
+        <div class="stat-value" id="trialDays">14</div>
+        <div class="stat-label">Jours restants (essai)</div>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h2>🔗 Tes liens</h2>
+      <div class="links-grid" id="linksGrid">
+        <div class="link-card">
+          <h3>📋 Page d'inscription affiliés</h3>
+          <div class="link-url">
+            <span id="joinLink">Chargement...</span>
+            <button class="copy-btn" onclick="copyJoinLink()">📋</button>
+          </div>
+        </div>
+        <div class="link-card">
+          <h3>📊 Ton dashboard</h3>
+          <div class="link-url">
+            <span id="adminLink">Chargement...</span>
+            <button class="copy-btn" onclick="copyAdminLink()">📋</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="webhook-section">
+        <h3>🔗 Webhook Systeme.io</h3>
+        <p style="color: #a5b4fc; font-size: 14px; margin-bottom: 10px;">
+          Colle cette URL dans Systeme.io → Paramètres → Webhooks pour tracker automatiquement les ventes.
+        </p>
+        <div class="webhook-url" id="webhookUrl">Chargement...</div>
+        <button class="copy-btn" style="margin-top: 10px;" onclick="copyWebhook()">📋 Copier le webhook</button>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h2>👥 Tes affiliés</h2>
+      <div id="affiliatesList">
+        <div class="empty">
+          <div class="empty-icon">📭</div>
+          <p>Aucun affilié pour le moment</p>
+          <p style="font-size: 12px; margin-top: 10px;">Partage ton lien d'invitation pour recruter tes premiers affiliés !</p>
+        </div>
+      </div>
+    </div>
+  </main>
+  
+  <script>
+    let merchantSlug = null;
+    const baseUrl = 'https://www.publicationcashflow.com';
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      // Check for existing session
+      const session = sessionStorage.getItem('saas_session');
+      const params = new URLSearchParams(window.location.search);
+      merchantSlug = params.get('slug');
+      
+      // Try to get slug from path
+      if (!merchantSlug) {
+        const path = window.location.pathname;
+        const match = path.match(/\/saas\/([^\/]+)\/admin/);
+        if (match && match[1] !== 'admin') {
+          merchantSlug = match[1];
+        }
+      }
+      
+      // Try to get from session
+      if (!merchantSlug && session) {
+        try {
+          const data = JSON.parse(session);
+          merchantSlug = data.slug;
+        } catch (e) {}
+      }
+      
+      if (merchantSlug) {
+        showDashboard();
+      } else {
+        // Show login form instead of redirecting
+        document.getElementById('loginOverlay').classList.remove('hidden');
+      }
+    });
+    
+    async function handleLogin(e) {
+      e.preventDefault();
+      
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+      const errorMsg = document.getElementById('errorMsg');
+      const btn = document.getElementById('loginBtn');
+      
+      btn.disabled = true;
+      btn.textContent = '⏳ Connexion...';
+      errorMsg.classList.remove('show');
+      
+      try {
+        // First try saas login API
+        const res = await fetch('/api/saas/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        
+        const data = await res.json();
+        
+        if (data.success) {
+          merchantSlug = data.slug || email.split('@')[0].toLowerCase().replace(/[^a-z0-9]/g, '');
+          
+          // Save session
+          sessionStorage.setItem('saas_session', JSON.stringify({
+            email: email,
+            slug: merchantSlug,
+            name: data.name || email.split('@')[0],
+            loggedAt: new Date().toISOString()
+          }));
+          
+          showDashboard();
+        } else {
+          // Try regular auth login
+          const authRes = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+          });
+          
+          const authData = await authRes.json();
+          
+          if (authData.success) {
+            merchantSlug = email.split('@')[0].toLowerCase().replace(/[^a-z0-9]/g, '');
+            
+            sessionStorage.setItem('saas_session', JSON.stringify({
+              email: email,
+              slug: merchantSlug,
+              name: authData.name || email.split('@')[0],
+              loggedAt: new Date().toISOString()
+            }));
+            
+            showDashboard();
+          } else {
+            errorMsg.textContent = authData.error || data.error || 'Identifiants incorrects';
+            errorMsg.classList.add('show');
+            btn.disabled = false;
+            btn.textContent = '🚀 Accéder au Dashboard';
+          }
+        }
+      } catch (err) {
+        errorMsg.textContent = 'Erreur de connexion: ' + err.message;
+        errorMsg.classList.add('show');
+        btn.disabled = false;
+        btn.textContent = '🚀 Accéder au Dashboard';
+      }
+      
+      return false;
+    }
+    
+    function showDashboard() {
+      document.getElementById('loginOverlay').classList.add('hidden');
+      document.getElementById('sidebar').classList.remove('hidden');
+      document.getElementById('mainContent').classList.remove('hidden');
+      loadDashboard();
+    }
+    
+    async function loadDashboard() {
+      // Mettre à jour les liens
+      document.getElementById('joinLink').textContent = `${baseUrl}/saas/${merchantSlug}/join`;
+      document.getElementById('adminLink').textContent = `${baseUrl}/saas/${merchantSlug}/admin`;
+      document.getElementById('webhookUrl').textContent = `${baseUrl}/api/saas/${merchantSlug}/webhook`;
+      
+      // Charger les données du marchand
+      try {
+        const res = await fetch(`/api/saas/merchant/${merchantSlug}`);
+        const data = await res.json();
+        
+        if (data.success) {
+          document.getElementById('businessTitle').textContent = '- ' + data.merchant.businessName;
+          document.getElementById('totalAffiliates').textContent = data.stats?.totalAffiliates || 0;
+          document.getElementById('totalSales').textContent = (data.stats?.totalSales || 0) + '$';
+          document.getElementById('totalCommissions').textContent = (data.stats?.totalCommissions || 0) + '$';
+          
+          if (data.merchant.trialEndsAt) {
+            const days = Math.max(0, Math.ceil((new Date(data.merchant.trialEndsAt) - new Date()) / (1000*60*60*24)));
+            document.getElementById('trialDays').textContent = days;
+          }
+        }
+      } catch (e) {
+        console.log('Erreur chargement données:', e);
+      }
+    }
+    
+    function copyJoinLink() {
+      navigator.clipboard.writeText(document.getElementById('joinLink').textContent);
+      alert('Lien copié ! 📋');
+    }
+    
+    function copyAdminLink() {
+      navigator.clipboard.writeText(document.getElementById('adminLink').textContent);
+      alert('Lien copié ! 📋');
+    }
+    
+    function copyWebhook() {
+      navigator.clipboard.writeText(document.getElementById('webhookUrl').textContent);
+      alert('Webhook copié ! 📋');
+    }
+    
+    function copyInviteLink() {
+      navigator.clipboard.writeText(document.getElementById('joinLink').textContent);
+      alert('Lien d\'invitation copié ! 📋');
+    }
+    
+    function logout() {
+      sessionStorage.removeItem('saas_session');
+    }
+  </script>
+</body>
+</html>

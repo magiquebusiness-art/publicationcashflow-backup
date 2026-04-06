@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-04-06T20:31:43.573Z",
+  "published": 1,
+  "failed": 0,
+  "posts": [
+    {
+      "page": "Cercle Magique l'âme agit",
+      "status": "success",
+      "content": "✨ Bonne journée\n\n#business #entrepreneur #success...",
+      "topic": "Bonne journée",
+      "type": "free",
+      "postId": "102177869399500_914233548176971"
+    }
+  ],
+  "debug": {
+    "mode": "weekly",
+    "dayOfWeek": 1,
+    "hour": 20,
+    "topic": "Bonne journée",
+    "type": "free",
+    "hasCustomContent": false,
+    "hasImage": false,
+    "hasHashtags": false,
+    "hasFriendlyLink": false,
+    "linkInComment": false
+  }
+}

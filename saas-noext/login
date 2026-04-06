@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion - AffiliationPro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; min-height: 100vh; background: linear-gradient(135deg, #0B1F3A 0%, #2B0F3A 50%, #0B1F3A 100%); color: white; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .login-container { max-width: 450px; width: 100%; }
+    .login-card { background: rgba(255,255,255,0.05); border-radius: 24px; padding: 40px; border: 1px solid rgba(16, 185, 129, 0.2); box-shadow: 0 25px 80px rgba(16, 185, 129, 0.1); }
+    .logo { text-align: center; margin-bottom: 30px; }
+    .logo-icon { width: 60px; height: 60px; background: linear-gradient(135deg, #10b981, #059669); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-size: 1.8rem; }
+    .logo h1 { font-size: 1.6rem; background: linear-gradient(135deg, #10b981, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .logo p { color: #a5b4fc; font-size: 14px; margin-top: 5px; }
+    .form-group { margin-bottom: 20px; }
+    label { display: block; margin-bottom: 8px; color: #c4b5fd; font-weight: 500; font-size: 14px; }
+    input { width: 100%; padding: 14px 16px; border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 12px; background: rgba(0,0,0,0.3); color: white; font-size: 15px; transition: all 0.2s; }
+    input:focus { outline: none; border-color: #10b981; box-shadow: 0 0 20px rgba(16, 185, 129, 0.2); }
+    input::placeholder { color: #6b7280; }
+    .btn { width: 100%; padding: 16px; border: none; border-radius: 12px; cursor: pointer; font-size: 16px; font-weight: 600; transition: all 0.3s; }
+    .btn-primary { background: linear-gradient(135deg, #10b981, #059669); color: white; box-shadow: 0 10px 40px rgba(16, 185, 129, 0.3); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 15px 50px rgba(16, 185, 129, 0.4); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .error { background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; padding: 12px 16px; border-radius: 10px; font-size: 14px; margin-bottom: 20px; display: none; }
+    .error.show { display: block; }
+    .footer-text { text-align: center; margin-top: 25px; color: #6b7280; font-size: 13px; }
+    .footer-text a { color: #10b981; text-decoration: none; }
+    .footer-text a:hover { text-decoration: underline; }
+    .divider { display: flex; align-items: center; margin: 25px 0; color: #6b7280; font-size: 13px; }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: rgba(139, 92, 246, 0.2); }
+    .divider span { padding: 0 15px; }
+    .back-link { text-align: center; margin-top: 20px; }
+    .back-link a { color: #a5b4fc; text-decoration: none; font-size: 14px; display: inline-flex; align-items: center; gap: 5px; }
+    .back-link a:hover { color: #10b981; }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-card">
+      <div class="logo">
+        <div class="logo-icon">💎</div>
+        <h1>AffiliationPro</h1>
+        <p>Connexion à ton espace</p>
+      </div>
+      <div id="errorMsg" class="error"></div>
+      <form id="loginForm" onsubmit="return handleLogin(event)">
+        <div class="form-group">
+          <label>📧 Ton email</label>
+          <input type="email" id="loginEmail" placeholder="ton@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>🔐 Mot de passe</label>
+          <input type="password" id="loginPassword" placeholder="Ton mot de passe" required>
+        </div>
+        <button type="submit" class="btn btn-primary" id="submitBtn">🔑 Se connecter</button>
+      </form>
+      <div class="divider"><span>ou</span></div>
+      <p class="footer-text">Pas encore de compte ?<br><a href="/saas/register.html">🚀 Créer mon programme d'affiliation</a></p>
+      <div class="back-link"><a href="/saas/index.html">← Retour à l'accueil</a></div>
+    </div>
+  </div>
+  <script>
+    async function handleLogin(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const errorMsg = document.getElementById('errorMsg');
+      errorMsg.classList.remove('show');
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+      btn.disabled = true;
+      btn.textContent = '⏳ Connexion...';
+      try {
+        const res = await fetch('/api/saas/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const result = await res.json();
+        if (result.success) {
+          sessionStorage.setItem('saas_session', JSON.stringify({ email: email, name: result.merchant.name, slug: result.merchant.slug, plan: result.merchant.plan }));
+          // Redirection corrigée vers admin.html avec paramètre slug
+          window.location.href = '/saas/admin.html?slug=' + result.merchant.slug;
+        } else {
+          errorMsg.textContent = result.error || 'Email ou mot de passe incorrect';
+          errorMsg.classList.add('show');
+          btn.disabled = false;
+          btn.textContent = '🔑 Se connecter';
+        }
+      } catch (err) {
+        errorMsg.textContent = 'Erreur de connexion. Réessayez.';
+        errorMsg.classList.add('show');
+        btn.disabled = false;
+        btn.textContent = '🔑 Se connecter';
+      }
+      return false;
+    }
+  </script>
+</body>
+</html>
+
+<!-- Build: 1774562499 -->
