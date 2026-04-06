@@ -1,0 +1,19 @@
+{
+  "publicationcashflow": {
+    "id": "ugk77pkh1yr9po300ui9uh",
+    "name": "Diane Boyer",
+    "email": "magiquebusiness@gmail.com",
+    "password": "Db7593Rb~1969",
+    "businessName": "Publication Web Cashflow",
+    "slug": "publicationcashflow",
+    "commissions": {
+      "level1": 25,
+      "level2": 10,
+      "level3": 5
+    },
+    "plan": "pro",
+    "createdAt": "2026-03-26T20:20:10.344Z",
+    "trialEndsAt": "2026-04-09T20:20:10.344Z",
+    "status": "trial"
+  }
+}

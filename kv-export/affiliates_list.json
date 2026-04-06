@@ -1,0 +1,28 @@
+[
+  {
+    "id": "mn7kaf0fnlot9",
+    "email": "magiquebusiness@gmail.com",
+    "code": "MAGIQURP48",
+    "createdAt": "2026-03-26T14:22:25.407Z"
+  },
+  {
+    "id": "mn7qrvhnb7301",
+    "email": "oznya739@gmail.com",
+    "code": "OZNYA76SPZ",
+    "createdAt": "2026-03-26T17:23:57.611Z"
+  },
+  {
+    "id": "mn88qbvkzctsh",
+    "email": "patricktrudel@hotmail.com",
+    "code": "PATRICNMQN",
+    "createdAt": "2026-03-27T01:46:38.624Z",
+    "parent1Code": null
+  },
+  {
+    "id": "mnnn75q8yjaho",
+    "email": "test@test.com",
+    "code": "TEST0SSX",
+    "createdAt": "2026-04-06T20:28:11.072Z",
+    "parent1Code": null
+  }
+]
