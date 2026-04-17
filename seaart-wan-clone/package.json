@@ -1,0 +1,13 @@
+{
+  "name": "seaart-wan-clone",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npx wrangler pages dev src --compatibility-date=2024-01-01",
+    "build": "echo 'Build for Cloudflare Pages'",
+    "deploy": "npx wrangler pages deploy src --project-name=seaart-wan-clone"
+  },
+  "devDependencies": {
+    "wrangler": "^3.50.0"
+  }
+}
