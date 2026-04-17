@@ -1,0 +1,14 @@
+[site]
+name = "seaart-wan-clone"
+
+[build]
+command = "echo 'No build step required for static site'"
+publish = "src"
+
+[[redirects]]
+from = "/api/*"
+to = "/.functions/api/:splat"
+status = 200
+
+[vars]
+ENVIRONMENT = "production"

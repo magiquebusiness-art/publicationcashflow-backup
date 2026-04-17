@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeaArt Wan Clone - Générateur IA Vidéo & Image</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --border: #334155;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .credits {
+            background: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .generator-section {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .prompt-input {
+            width: 100%;
+            min-height: 120px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            color: var(--text-primary);
+            font-size: 1rem;
+            resize: vertical;
+            margin-bottom: 1rem;
+        }
+
+        .prompt-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .generate-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .output-preview {
+            background: var(--bg-dark);
+            border-radius: 8px;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+            margin-top: 1rem;
+        }
+
+        .output-placeholder {
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        .gallery-section {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .gallery-item {
+            background: var(--bg-dark);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: transform 0.2s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img,
+        .gallery-item video {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .gallery-item-info {
+            padding: 0.75rem;
+        }
+
+        .gallery-item-type {
+            font-size: 0.75rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .advanced-toggle {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .advanced-toggle:hover {
+            color: var(--primary);
+        }
+
+        .advanced-options {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .advanced-options.show {
+            display: block;
+        }
+
+        .option-group {
+            margin-bottom: 1rem;
+        }
+
+        .option-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .option-select,
+        .option-input {
+            width: 100%;
+            padding: 0.5rem;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-primary);
+        }
+
+        .chat-section {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            margin-top: 2rem;
+        }
+
+        .agent-selector {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .agent-btn {
+            padding: 0.5rem 1rem;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+        }
+
+        .agent-btn:hover,
+        .agent-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .chat-messages {
+            background: var(--bg-dark);
+            border-radius: 8px;
+            padding: 1rem;
+            min-height: 300px;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+        }
+
+        .message.user {
+            background: var(--primary);
+            margin-left: 2rem;
+        }
+
+        .message.assistant {
+            background: var(--bg-card);
+            margin-right: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .chat-input-container {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 0.75rem;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+        }
+
+        .send-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--primary);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">🎨 SeaArt Wan Clone</div>
+            <nav class="nav-links">
+                <a href="#generate">Générateur</a>
+                <a href="#gallery">Galerie</a>
+                <a href="#chat">Chat IA</a>
+                <a href="#agents">Agents</a>
+            </nav>
+            <div class="user-section">
+                <div class="credits">💎 <span id="credit-count">100</span> crédits</div>
+                <button class="agent-btn" id="login-btn">Connexion</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="main-layout">
+            <!-- Section Génération Vidéo -->
+            <section class="generator-section" id="video-generator">
+                <h2 class="section-title">🎬 Wan Video</h2>
+                <textarea 
+                    class="prompt-input" 
+                    id="video-prompt" 
+                    placeholder="Décrivez la vidéo que vous voulez générer avec Wan Video..."
+                ></textarea>
+                
+                <button class="advanced-toggle" onclick="toggleAdvanced('video')">
+                    ⚙️ Paramètres avancés
+                </button>
+                
+                <div class="advanced-options" id="video-advanced">
+                    <div class="option-group">
+                        <label class="option-label">Durée (secondes)</label>
+                        <select class="option-select" id="video-duration">
+                            <option value="5">5 secondes</option>
+                            <option value="10">10 secondes</option>
+                            <option value="15">15 secondes</option>
+                        </select>
+                    </div>
+                    <div class="option-group">
+                        <label class="option-label">Résolution</label>
+                        <select class="option-select" id="video-resolution">
+                            <option value="720p">720p</option>
+                            <option value="1080p">1080p</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="generate-btn" id="video-generate-btn" onclick="generateVideo()">
+                    Générer la vidéo
+                </button>
+
+                <div class="output-preview" id="video-output">
+                    <div class="output-placeholder">
+                        <p>La vidéo générée apparaîtra ici</p>
+                        <p style="font-size: 0.8rem; margin-top: 0.5rem;">Powered by Wan Video</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Génération Image -->
+            <section class="generator-section" id="image-generator">
+                <h2 class="section-title">🖼️ Wan Image</h2>
+                <textarea 
+                    class="prompt-input" 
+                    id="image-prompt" 
+                    placeholder="Décrivez l'image que vous voulez générer avec Wan Image..."
+                ></textarea>
+                
+                <button class="advanced-toggle" onclick="toggleAdvanced('image')">
+                    ⚙️ Paramètres avancés
+                </button>
+                
+                <div class="advanced-options" id="image-advanced">
+                    <div class="option-group">
+                        <label class="option-label">Style</label>
+                        <select class="option-select" id="image-style">
+                            <option value="realistic">Réaliste</option>
+                            <option value="artistic">Artistique</option>
+                            <option value="anime">Anime</option>
+                            <option value="3d">3D Render</option>
+                        </select>
+                    </div>
+                    <div class="option-group">
+                        <label class="option-label">Ratio d'aspect</label>
+                        <select class="option-select" id="image-ratio">
+                            <option value="1:1">Carré (1:1)</option>
+                            <option value="16:9">Paysage (16:9)</option>
+                            <option value="9:16">Portrait (9:16)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="generate-btn" id="image-generate-btn" onclick="generateImage()">
+                    Générer l'image
+                </button>
+
+                <div class="output-preview" id="image-output">
+                    <div class="output-placeholder">
+                        <p>L'image générée apparaîtra ici</p>
+                        <p style="font-size: 0.8rem; margin-top: 0.5rem;">Powered by Wan Image</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Galerie -->
+        <section class="gallery-section" id="gallery">
+            <h2 class="section-title">📚 Galerie</h2>
+            <div class="gallery-grid" id="gallery-grid">
+                <!-- Les éléments de la galerie seront ajoutés dynamiquement -->
+            </div>
+        </section>
+
+        <!-- Chat avec Agents IA -->
+        <section class="chat-section" id="chat">
+            <h2 class="section-title">💬 Chat IA - NyXia</h2>
+            
+            <div class="agent-selector" id="agent-selector">
+                <button class="agent-btn active" data-agent="coder">👨‍💻 Code Assistant</button>
+                <button class="agent-btn" data-agent="conversation">💭 Conversation</button>
+                <button class="agent-btn" data-agent="scriptwriter">📝 Script Writer</button>
+                <button class="agent-btn" data-agent="youtube-ideas">🎬 YouTube Idées</button>
+                <button class="agent-btn" data-agent="youtube-desc">📄 YouTube Description</button>
+                <button class="agent-btn" data-agent="ugc-prompt">🎥 UGC Prompt</button>
+                <button class="agent-btn" data-agent="img2video">🖼️→🎬 Image to Video</button>
+                <button class="agent-btn" data-agent="instagram-reel">📱 Instagram Reel</button>
+                <button class="agent-btn" data-agent="instagram-carousel">📊 Instagram Carousel</button>
+                <button class="agent-btn" data-agent="logo">🎨 Logo Generator</button>
+                <button class="agent-btn" data-agent="image-prompt">🖼️ Image Prompt</button>
+            </div>
+
+            <div class="chat-messages" id="chat-messages">
+                <div class="message assistant">
+                    Bonjour ! Je suis NyXia, votre assistant IA. Sélectionnez un agent ci-dessus et posez-moi une question !
+                </div>
+            </div>
+
+            <div class="chat-input-container">
+                <input 
+                    type="text" 
+                    class="chat-input" 
+                    id="chat-input" 
+                    placeholder="Posez votre question..."
+                    onkeypress="handleKeyPress(event)"
+                >
+                <button class="send-btn" onclick="sendMessage()">Envoyer</button>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

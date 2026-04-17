@@ -1,8 +1,32 @@
-.DS_Store
+```
+# Dependencies
 node_modules/
-.vercel/
-.next/
-.open-next/
-routes/
-www.publicationcashflow.com/
-wrangler-download/
+
+# Environment
+.env
+.env.local
+*.env.*
+
+# Editors
+.vscode/
+
+# Build artifacts
+dist/
+build/
+*.js.map
+*.css.map
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python (if any Python files are added later)
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+```
